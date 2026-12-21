@@ -1,27 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Abu Osama, software engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Abu Osama, software engineer">
   <defs>
-    <radialGradient id="g1" cx="0.82" cy="0.1" r="0.55"><stop offset="0" stop-color="#93c5fd" stop-opacity="0.55"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.98" cy="0.95" r="0.5"><stop offset="0" stop-color="#c4b5fd" stop-opacity="0.45"/><stop offset="1" stop-color="#c4b5fd" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g1" cx="0.72" cy="0.18" r="0.5"><stop offset="0" stop-color="#93c5fd" stop-opacity="0.6"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.95" cy="0.95" r="0.45"><stop offset="0" stop-color="#c4b5fd" stop-opacity="0.5"/><stop offset="1" stop-color="#c4b5fd" stop-opacity="0"/></radialGradient>
     <linearGradient id="role" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-    <linearGradient id="fade" x1="0" x2="1"><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
-    <mask id="dots-mask"><rect width="1200" height="340" fill="url(#fade)"/></mask>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity="0.7"/><stop offset="0.5" stop-color="#e3e8ee"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0.7"/></linearGradient>
+    <linearGradient id="fade" x1="0" x2="1"><stop offset="0.3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="dots-mask"><rect width="1200" height="360" fill="url(#fade)"/></mask>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#0f172a" fill-opacity="0.12"/></pattern>
-    <clipPath id="card"><rect width="1200" height="340" rx="24"/></clipPath>
+    <clipPath id="card"><rect width="1200" height="360" rx="24"/></clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.16"/></filter>
   </defs>
   <g clip-path="url(#card)">
-    <rect width="1200" height="340" fill="#fbfcfd"/>
-    <rect width="1200" height="340" fill="url(#g1)"/>
-    <rect width="1200" height="340" fill="url(#g2)"/>
-    <rect width="1200" height="340" fill="url(#dots)" mask="url(#dots-mask)"/>
+    <rect width="1200" height="360" fill="#fbfcfd"/>
+    <rect width="1200" height="360" fill="url(#g1)">
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="1200" height="360" fill="url(#g2)"/>
+    <rect width="1200" height="360" fill="url(#dots)" mask="url(#dots-mask)"/>
   </g>
-  <rect x="0.5" y="0.5" width="1199" height="339" rx="24" fill="none" stroke="#e3e8ee"/>
-  <g transform="translate(64 78)">
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="24" fill="none" stroke="#e3e8ee"/>
+
+  <g transform="translate(64 64)">
     <rect width="118" height="30" rx="15" fill="#f3f5f8" stroke="#e3e8ee"/>
     <path d="M18 8.5c-2.8 0-5 2.1-5 4.8 0 3.4 5 8.2 5 8.2s5-4.8 5-8.2c0-2.7-2.2-4.8-5-4.8z" fill="none" stroke="#2563eb" stroke-width="1.5"/>
     <circle cx="18" cy="13.3" r="1.6" fill="#2563eb"/>
     <text x="31" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#57606a">Bihar, India</text>
   </g>
-  <text x="60" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#0f172a" letter-spacing="-3">Abu Osama</text>
-  <text x="64" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="url(#role)" letter-spacing="-0.4">Software engineer</text>
-  <text x="64" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="17" fill="#57606a">Interfaces, backend services, AI features, and the tests that keep them reliable.</text>
+  <text x="60" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#0f172a" letter-spacing="-3">Abu Osama</text>
+  <text x="64" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="url(#role)" letter-spacing="-0.4">Software engineer</text>
+  <text x="64" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" xml:space="preserve">I build <tspan fill="#0f172a" font-weight="600">interfaces</tspan>, <tspan fill="#0f172a" font-weight="600">backend services</tspan> and <tspan fill="#0f172a" font-weight="600">AI features</tspan>,</text>
+  <text x="64" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" fill="#57606a" xml:space="preserve">and the <tspan fill="#0f172a" font-weight="600">tests</tspan> that keep them <tspan fill="url(#role)" font-weight="700">reliable</tspan>.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="668" y="62" width="468" height="254" rx="16" fill="#ffffff"/>
+  </g>
+  <rect x="668.5" y="62.5" width="467" height="253" rx="16" fill="none" stroke="url(#edge)"/>
+  <path d="M669 108 V78 a15 15 0 0 1 15 -15 H1120 a15 15 0 0 1 15 15 V108 Z" fill="#f6f8fa"/>
+  <line x1="669" x2="1135" y1="108" y2="108" stroke="#e3e8ee"/>
+  <circle cx="692" cy="85" r="6" fill="#ff5f57"/>
+  <circle cx="712" cy="85" r="6" fill="#febc2e"/>
+  <circle cx="732" cy="85" r="6" fill="#28c840"/>
+  <text x="902" y="90" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" fill="#57606a" text-anchor="middle">engineer.ts</text>
+  <text x="692" y="144" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8c959f" text-anchor="start">1</text><text x="726" y="144" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" xml:space="preserve"><tspan fill="#cf222e">const</tspan><tspan fill="#1f2328"> engineer </tspan><tspan fill="#57606a">= {</tspan></text><text x="692" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8c959f" text-anchor="start">2</text><text x="726" y="171" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" xml:space="preserve"><tspan fill="#0550ae">  name</tspan><tspan fill="#57606a">: </tspan><tspan fill="#0a3069">"Abu Osama"</tspan><tspan fill="#57606a">,</tspan></text><text x="692" y="198" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8c959f" text-anchor="start">3</text><text x="726" y="198" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" xml:space="preserve"><tspan fill="#0550ae">  role</tspan><tspan fill="#57606a">: </tspan><tspan fill="#0a3069">"Software engineer"</tspan><tspan fill="#57606a">,</tspan></text><text x="692" y="225" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8c959f" text-anchor="start">4</text><text x="726" y="225" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" xml:space="preserve"><tspan fill="#0550ae">  stack</tspan><tspan fill="#57606a">: [</tspan><tspan fill="#0a3069">"TypeScript"</tspan><tspan fill="#57606a">, </tspan><tspan fill="#0a3069">"Next.js"</tspan><tspan fill="#57606a">, </tspan><tspan fill="#0a3069">"Java"</tspan><tspan fill="#57606a">],</tspan></text><text x="692" y="252" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8c959f" text-anchor="start">5</text><text x="726" y="252" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" xml:space="preserve"><tspan fill="#0550ae">  focus</tspan><tspan fill="#57606a">: [</tspan><tspan fill="#0a3069">"AI"</tspan><tspan fill="#57606a">, </tspan><tspan fill="#0a3069">"reliability"</tspan><tspan fill="#57606a">],</tspan></text><text x="692" y="279" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8c959f" text-anchor="start">6</text><text x="726" y="279" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" xml:space="preserve"><tspan fill="#57606a">};</tspan></text>
+  <rect x="746.8" y="265" width="8" height="18" rx="1.5" fill="#2563eb">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
 </svg>

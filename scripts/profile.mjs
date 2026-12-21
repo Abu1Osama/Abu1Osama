@@ -90,34 +90,83 @@ const fmt = (n) => n.toLocaleString("en-US");
 const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? "" : "s"}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
+// Syntax colours for the code window, after GitHub's own themes.
+const CODE = {
+  dark: { bg: "#0b0f14", bar: "#10151c", kw: "#ff7b72", str: "#a5d6ff", prop: "#79c0ff", punct: "#8b949e", plain: "#e6edf3", num: "#6e7681" },
+  light: { bg: "#ffffff", bar: "#f6f8fa", kw: "#cf222e", str: "#0a3069", prop: "#0550ae", punct: "#57606a", plain: "#1f2328", num: "#8c959f" },
+};
+
 function hero(t) {
-  const W = 1200, H = 340;
+  const W = 1200, H = 360;
+  const c = CODE[t.name];
+  // Each line is a list of [colour key, text] runs.
+  const lines = [
+    [["kw", "const"], ["plain", " engineer "], ["punct", "= {"]],
+    [["prop", "  name"], ["punct", ": "], ["str", '"Abu Osama"'], ["punct", ","]],
+    [["prop", "  role"], ["punct", ": "], ["str", '"Software engineer"'], ["punct", ","]],
+    [["prop", "  stack"], ["punct", ": ["], ["str", '"TypeScript"'], ["punct", ", "], ["str", '"Next.js"'], ["punct", ", "], ["str", '"Java"'], ["punct", "],"]],
+    [["prop", "  focus"], ["punct", ": ["], ["str", '"AI"'], ["punct", ", "], ["str", '"reliability"'], ["punct", "],"]],
+    [["punct", "};"]],
+  ];
+  const CW = 8.4, LH = 27; // monospace advance at 14px, line height
+  const winX = 668, winY = 62, winW = 468, winH = 70 + lines.length * LH + 22;
+  const codeX = winX + 58, codeY = winY + 82;
+  let code = "";
+  lines.forEach((runs, i) => {
+    code += `<text x="${winX + 24}" y="${codeY + i * LH}" ${MONO} font-size="13" fill="${c.num}" text-anchor="start">${i + 1}</text>`;
+    code += `<text x="${codeX}" y="${codeY + i * LH}" ${MONO} font-size="14" xml:space="preserve">` +
+      runs.map(([k, txt]) => `<tspan fill="${c[k]}">${esc(txt)}</tspan>`).join("") + `</text>`;
+  });
+  const lastLen = lines.at(-1).reduce((n, [, txt]) => n + txt.length, 0);
+  const cursorX = codeX + lastLen * CW + 4, cursorY = codeY + (lines.length - 1) * LH - 14;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Abu Osama, software engineer">
   <defs>
-    <radialGradient id="g1" cx="0.82" cy="0.1" r="0.55"><stop offset="0" stop-color="${t.glow1}" stop-opacity="0.55"/><stop offset="1" stop-color="${t.glow1}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.98" cy="0.95" r="0.5"><stop offset="0" stop-color="${t.glow2}" stop-opacity="0.45"/><stop offset="1" stop-color="${t.glow2}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g1" cx="0.72" cy="0.18" r="0.5"><stop offset="0" stop-color="${t.glow1}" stop-opacity="0.6"/><stop offset="1" stop-color="${t.glow1}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.95" cy="0.95" r="0.45"><stop offset="0" stop-color="${t.glow2}" stop-opacity="0.5"/><stop offset="1" stop-color="${t.glow2}" stop-opacity="0"/></radialGradient>
     <linearGradient id="role" x1="0" x2="1"><stop offset="0" stop-color="${t.a1}"/><stop offset="1" stop-color="${t.a2}"/></linearGradient>
-    <linearGradient id="fade" x1="0" x2="1"><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.a1}" stop-opacity="0.7"/><stop offset="0.5" stop-color="${t.line}"/><stop offset="1" stop-color="${t.a2}" stop-opacity="0.7"/></linearGradient>
+    <linearGradient id="fade" x1="0" x2="1"><stop offset="0.3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
     <mask id="dots-mask"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="${t.dot}" fill-opacity="${t.dotOpacity * 2}"/></pattern>
     <clipPath id="card"><rect width="${W}" height="${H}" rx="24"/></clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="${t.name === "dark" ? 0.55 : 0.16}"/></filter>
   </defs>
   <g clip-path="url(#card)">
     <rect width="${W}" height="${H}" fill="${t.tile}"/>
-    <rect width="${W}" height="${H}" fill="url(#g1)"/>
+    <rect width="${W}" height="${H}" fill="url(#g1)">
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="8s" repeatCount="indefinite"/>
+    </rect>
     <rect width="${W}" height="${H}" fill="url(#g2)"/>
     <rect width="${W}" height="${H}" fill="url(#dots)" mask="url(#dots-mask)"/>
   </g>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="24" fill="none" stroke="${t.line}"/>
-  <g transform="translate(64 78)">
+
+  <g transform="translate(64 64)">
     <rect width="118" height="30" rx="15" fill="${t.chip}" stroke="${t.chipLine}"/>
     <path d="M18 8.5c-2.8 0-5 2.1-5 4.8 0 3.4 5 8.2 5 8.2s5-4.8 5-8.2c0-2.7-2.2-4.8-5-4.8z" fill="none" stroke="${t.a1}" stroke-width="1.5"/>
     <circle cx="18" cy="13.3" r="1.6" fill="${t.a1}"/>
     <text x="31" y="20" ${FONT} font-size="13" font-weight="500" fill="${t.ink2}">Bihar, India</text>
   </g>
-  <text x="60" y="196" ${FONT} font-size="76" font-weight="700" fill="${t.ink}" letter-spacing="-3">Abu Osama</text>
-  <text x="64" y="240" ${FONT} font-size="26" font-weight="600" fill="url(#role)" letter-spacing="-0.4">Software engineer</text>
-  <text x="64" y="280" ${FONT} font-size="17" fill="${t.ink2}">Interfaces, backend services, AI features, and the tests that keep them reliable.</text>
+  <text x="60" y="184" ${FONT} font-size="76" font-weight="700" fill="${t.ink}" letter-spacing="-3">Abu Osama</text>
+  <text x="64" y="228" ${FONT} font-size="26" font-weight="600" fill="url(#role)" letter-spacing="-0.4">Software engineer</text>
+  <text x="64" y="274" ${FONT} font-size="18" fill="${t.ink2}" xml:space="preserve">I build <tspan fill="${t.ink}" font-weight="600">interfaces</tspan>, <tspan fill="${t.ink}" font-weight="600">backend services</tspan> and <tspan fill="${t.ink}" font-weight="600">AI features</tspan>,</text>
+  <text x="64" y="302" ${FONT} font-size="18" fill="${t.ink2}" xml:space="preserve">and the <tspan fill="${t.ink}" font-weight="600">tests</tspan> that keep them <tspan fill="url(#role)" font-weight="700">reliable</tspan>.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="${winX}" y="${winY}" width="${winW}" height="${winH}" rx="16" fill="${c.bg}"/>
+  </g>
+  <rect x="${winX + 0.5}" y="${winY + 0.5}" width="${winW - 1}" height="${winH - 1}" rx="16" fill="none" stroke="url(#edge)"/>
+  <path d="M${winX + 1} ${winY + 46} V${winY + 16} a15 15 0 0 1 15 -15 H${winX + winW - 16} a15 15 0 0 1 15 15 V${winY + 46} Z" fill="${c.bar}"/>
+  <line x1="${winX + 1}" x2="${winX + winW - 1}" y1="${winY + 46}" y2="${winY + 46}" stroke="${t.line}"/>
+  <circle cx="${winX + 24}" cy="${winY + 23}" r="6" fill="#ff5f57"/>
+  <circle cx="${winX + 44}" cy="${winY + 23}" r="6" fill="#febc2e"/>
+  <circle cx="${winX + 64}" cy="${winY + 23}" r="6" fill="#28c840"/>
+  <text x="${winX + winW / 2}" y="${winY + 28}" ${MONO} font-size="12.5" fill="${t.ink2}" text-anchor="middle">engineer.ts</text>
+  ${code}
+  <rect x="${cursorX}" y="${cursorY}" width="8" height="18" rx="1.5" fill="${t.a1}">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
 </svg>
 `;
 }
