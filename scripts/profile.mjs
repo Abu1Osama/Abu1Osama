@@ -1,30 +1,51 @@
 // Draws the profile images: assets/hero-{light,dark}.svg and
-// assets/bento-{light,dark}.svg. The bento's stats tile reads the contribution
+// assets/bento-{light,dark}.svg. The stats tile reads the public contribution
 // calendar, which counts private contributions when "Private contributions" is
 // on in the profile settings; no repo names are read.
 import { writeFile } from "node:fs/promises";
 import { STACK_ICONS } from "./stack-icons.mjs";
 
 const USER = process.env.STATS_USER ?? "Abu1Osama";
-const TOKEN = process.env.GITHUB_TOKEN;
-if (!TOKEN) throw new Error("GITHUB_TOKEN is required");
 
-const res = await fetch("https://api.github.com/graphql", {
-  method: "POST",
-  headers: { authorization: `Bearer ${TOKEN}`, "content-type": "application/json" },
-  body: JSON.stringify({
-    query: `query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar {
-      totalContributions weeks { contributionDays { date contributionCount } } } } } }`,
-    variables: { login: USER },
-  }),
+// Read the public contribution calendar, the same one under the profile README.
+// The GraphQL calendar leaves out private contributions for other viewers, so
+// it undercounts what a visitor sees.
+const res = await fetch(`https://github.com/users/${USER}/contributions`, {
+  headers: { "user-agent": "profile-images" },
   signal: AbortSignal.timeout(20_000),
 });
-const json = await res.json();
-if (!res.ok || json.errors) throw new Error(`GitHub GraphQL failed: ${JSON.stringify(json.errors ?? res.status)}`);
+if (!res.ok) throw new Error(`contributions page returned ${res.status}`);
+const html = await res.text();
 
-const calendar = json.data.user.contributionsCollection.contributionCalendar;
-const weeks = calendar.weeks.map((w) => w.contributionDays);
-const days = weeks.flat();
+const dateById = new Map();
+for (const m of html.matchAll(/<td\b[^>]*>/g)) {
+  const date = m[0].match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  const id = m[0].match(/\bid="([^"]+)"/)?.[1];
+  if (date && id) dateById.set(id, date);
+}
+const countByDate = new Map();
+for (const m of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
+  const date = dateById.get(m[1]);
+  if (!date) continue;
+  const n = m[2].match(/^([\d,]+) contributions?/)?.[1];
+  countByDate.set(date, n ? Number(n.replace(/,/g, "")) : 0);
+}
+const headline = html.replace(/\s+/g, " ").match(/([\d,]+) contributions? in the last year/)?.[1];
+const total = headline ? Number(headline.replace(/,/g, "")) : NaN;
+
+const days = [...countByDate].sort(([a], [b]) => a.localeCompare(b)).map(([date, contributionCount]) => ({ date, contributionCount }));
+const summed = days.reduce((a, d) => a + d.contributionCount, 0);
+// Fail rather than draw wrong numbers if GitHub changes the page; the last good
+// images stay in the repo.
+if (days.length < 360 || dateById.size !== days.length || summed !== total) {
+  throw new Error(`calendar parse failed: ${days.length} days, ${dateById.size} cells, sum ${summed}, headline ${headline}`);
+}
+
+const weeks = [];
+for (const d of days) {
+  if (weeks.length === 0 || new Date(d.date + "T00:00:00Z").getUTCDay() === 0) weeks.push([]);
+  weeks.at(-1).push(d);
+}
 const today = days.at(-1).date;
 
 // Today joins the streak only once it has a contribution, so the streak doesn't
@@ -41,7 +62,6 @@ for (const d of days) {
   longest = Math.max(longest, run);
 }
 const activeDays = days.filter((d) => d.contributionCount > 0).length;
-const total = calendar.totalContributions;
 
 // Levels from quartiles of active days, so one huge day doesn't wash out the year.
 const counts = days.map((d) => d.contributionCount).filter((n) => n > 0).sort((a, b) => a - b);

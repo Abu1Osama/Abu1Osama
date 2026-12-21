@@ -19,8 +19,6 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/profile.mjs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
       - name: Commit the images if they changed
         run: |
           git config user.name "github-actions[bot]"
