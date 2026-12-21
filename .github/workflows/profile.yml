@@ -1,0 +1,29 @@
+name: Profile images
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths: [scripts/profile.mjs, .github/workflows/profile.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/profile.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the images if they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-light.svg assets/hero-dark.svg assets/bento-light.svg assets/bento-dark.svg
+          git diff --cached --quiet || { git commit -m "Update profile stats"; git push; }

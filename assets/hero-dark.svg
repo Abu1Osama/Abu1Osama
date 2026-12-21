@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Abu Osama, software engineer">
+  <defs>
+    <radialGradient id="g1" cx="0.82" cy="0.1" r="0.55"><stop offset="0" stop-color="#1d4ed8" stop-opacity="0.55"/><stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.98" cy="0.95" r="0.5"><stop offset="0" stop-color="#6d28d9" stop-opacity="0.45"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="role" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <linearGradient id="fade" x1="0" x2="1"><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="dots-mask"><rect width="1200" height="340" fill="url(#fade)"/></mask>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#ffffff" fill-opacity="0.14"/></pattern>
+    <clipPath id="card"><rect width="1200" height="340" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="340" fill="#11161d"/>
+    <rect width="1200" height="340" fill="url(#g1)"/>
+    <rect width="1200" height="340" fill="url(#g2)"/>
+    <rect width="1200" height="340" fill="url(#dots)" mask="url(#dots-mask)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="24" fill="none" stroke="#262c36"/>
+  <g transform="translate(64 78)">
+    <rect width="118" height="30" rx="15" fill="#161c25" stroke="#2b3340"/>
+    <path d="M18 8.5c-2.8 0-5 2.1-5 4.8 0 3.4 5 8.2 5 8.2s5-4.8 5-8.2c0-2.7-2.2-4.8-5-4.8z" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+    <circle cx="18" cy="13.3" r="1.6" fill="#60a5fa"/>
+    <text x="31" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#8b949e">Bihar, India</text>
+  </g>
+  <text x="60" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#f0f6fc" letter-spacing="-3">Abu Osama</text>
+  <text x="64" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="url(#role)" letter-spacing="-0.4">Software engineer</text>
+  <text x="64" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', Inter, 'Noto Sans', Helvetica, Arial, sans-serif" font-size="17" fill="#8b949e">Interfaces, backend services, AI features, and the tests that keep them reliable.</text>
+</svg>
